@@ -1,4 +1,4 @@
-package socketObjetosTCP;
+package socketObjetosTCP2;
 
 import java.io.*;
 import java.net.*;
@@ -15,24 +15,21 @@ public class ClienteObjetos2 {
         try (Socket cliente = new Socket(Host, Puerto);
 
             // Se prepara un flujo de salida para objetos con ObjectOutputStream
-            ObjectOutputStream perSal = new ObjectOutputStream(cliente.getOutputStream());
+            ObjectOutputStream oos = new ObjectOutputStream(cliente.getOutputStream());
             // Se prepara un flujo de entrada para objetos con ObjectInputStream
-            ObjectInputStream perEnt = new ObjectInputStream(cliente.getInputStream())) {
+            ObjectInputStream ois = new ObjectInputStream(cliente.getInputStream())) {
 
             // Se prepara una lista de objetos Persona y se envía
-            ArrayList<Persona> listaPersonas = new ArrayList<>();
-            listaPersonas.add(new Persona("Pablo Reboredo", 25));
-            listaPersonas.add(new Persona("Ana López", 30));
-            listaPersonas.add(new Persona("Carlos Gómez", 40));
+            ArrayList<Persona> listaPersonas = LogicaNegocio.crearListaPersonas();
 
-            perSal.writeObject(listaPersonas);
+            oos.writeObject(listaPersonas);
             System.out.println("Envio lista de personas:");
             for (Persona p : listaPersonas) {
                 System.out.println("  " + p.getNombre() + "-" + p.getEdad());
             }
 
             // Se recibe la lista de objetos modificada
-            ArrayList<Persona> listaModificada = (ArrayList<Persona>) perEnt.readObject();
+            ArrayList<Persona> listaModificada = (ArrayList<Persona>) ois.readObject();
             System.out.println("Recibo lista modificada:");
             for (Persona p : listaModificada) {
                 System.out.println("  " + p.getNombre() + "-" + p.getEdad());

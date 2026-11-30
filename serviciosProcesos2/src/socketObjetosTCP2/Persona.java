@@ -1,4 +1,4 @@
-package socketObjetosTCP;
+package socketObjetosTCP2;
 
 import java.io.Serializable;
 

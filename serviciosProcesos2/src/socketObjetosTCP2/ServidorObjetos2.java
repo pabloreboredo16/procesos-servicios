@@ -1,4 +1,4 @@
-package socketObjetosTCP;
+package socketObjetosTCP2;
 
 import java.io.*;
 import java.net.*;
@@ -16,12 +16,12 @@ public class ServidorObjetos2 {
             try (Socket cliente = servidor.accept();
 
                 // Se prepara un flujo de entrada para objetos con ObjectInputStream
-                ObjectInputStream inObjeto = new ObjectInputStream(cliente.getInputStream());
+                ObjectInputStream ois = new ObjectInputStream(cliente.getInputStream());
                 // Se prepara un flujo de salida para objetos con ObjectOutputStream
-                ObjectOutputStream outObjeto = new ObjectOutputStream(cliente.getOutputStream())) {
+                ObjectOutputStream oos = new ObjectOutputStream(cliente.getOutputStream())) {
 
                 // Se recibe la lista de objetos
-                ArrayList<Persona> listaDatos = (ArrayList<Persona>) inObjeto.readObject();
+                ArrayList<Persona> listaDatos = (ArrayList<Persona>) ois.readObject();
                 System.out.println("Recibo lista de personas:");
                 for (Persona p : listaDatos) {
                     System.out.println("  " + p.getNombre() + "-" + p.getEdad());
@@ -29,12 +29,11 @@ public class ServidorObjetos2 {
 
                 // Modifico cada objeto de la lista
                 for (Persona p : listaDatos) {
-                    p.setNombre(convertirMayus(p.getNombre()));
-                    p.setEdad(p.getEdad() + 10);
+                    LogicaNegocio.modificarPersona(p);
                 }
 
                 // Se envía la lista de objetos modificada
-                outObjeto.writeObject(listaDatos);
+                oos.writeObject(listaDatos);
                 System.out.println("Envio lista modificada:");
                 for (Persona p : listaDatos) {
                     System.out.println("  " + p.getNombre() + "-" + p.getEdad());
@@ -43,9 +42,5 @@ public class ServidorObjetos2 {
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
         }
-    }
-
-    public static String convertirMayus(String texto) {
-        return texto.toUpperCase();
     }
 }
