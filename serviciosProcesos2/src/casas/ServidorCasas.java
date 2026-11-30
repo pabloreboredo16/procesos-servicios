@@ -28,7 +28,7 @@ public class ServidorCasas {
                 }
 
                 // Se calcula la valoración de las casas y el total desde Logica
-                String valoracion = Logica.generarValoracionTotal(listaCasas);
+                String valoracion = LogicaNegocio.generarValoracionTotal(listaCasas);
 
                 // Se envía la valoración al cliente
                 oos.writeObject(valoracion);
