@@ -12,14 +12,14 @@ public class ClienteCasas {
         System.out.println("Listo para enviar al servidor...");
 
         try (Socket cliente = new Socket(Host, Puerto);
-        
+
             // Se prepara un flujo de salida para objetos con ObjectOutputStream
             ObjectOutputStream oos = new ObjectOutputStream(cliente.getOutputStream());
             // Se prepara un flujo de entrada para objetos con ObjectInputStream
             ObjectInputStream ois = new ObjectInputStream(cliente.getInputStream())) {
 
             // Se crea la lista de casas pidiendo los datos por teclado hasta 'quit'
-            ArrayList<Casa> listaCasas = Logica.crearListaCasas();
+            ArrayList<Casa> listaCasas = LogicaNegocio.crearListaCasas();
 
             oos.writeObject(listaCasas);
             System.out.println("\nEnvio lista de casas:");
