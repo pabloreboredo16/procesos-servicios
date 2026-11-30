@@ -3,12 +3,12 @@ package casas;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Logica {
+public class LogicaNegocio {
 
-    private static final int PRECIO_HABITACION = 75;
-    private static final int PRECIO_BANO = 50;
-    private static final int PRECIO_TRASTERO = 100;
-    private static final int PRECIO_GARAJE = 50;
+    private static final int PRECIO_HABITACION = 250;
+    private static final int PRECIO_BANO = 100;
+    private static final int PRECIO_TRASTERO = 125;
+    private static final int PRECIO_GARAJE = 200;
 
     public static ArrayList<Casa> crearListaCasas() {
         ArrayList<Casa> listaCasas = new ArrayList<>();
