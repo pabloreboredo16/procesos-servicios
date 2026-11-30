@@ -4,7 +4,7 @@ import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
 
-public class ServidorCasa {
+public class ServidorCasas {
     @SuppressWarnings("unchecked")
     public static void main(String[] args) {
 
