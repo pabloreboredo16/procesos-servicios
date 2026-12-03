@@ -21,11 +21,11 @@ public class ClienteCasas {
             // Se crea la lista de casas pidiendo los datos por teclado hasta 'quit'
             ArrayList<Casa> listaCasas = LogicaNegocio.crearListaCasas();
 
-            oos.writeObject(listaCasas);
             System.out.println("\nEnvio lista de casas:");
             for (Casa c : listaCasas) {
                 System.out.println("  " + c);
             }
+            oos.writeObject(listaCasas);
 
             // Se recibe la valoración calculada por el servidor
             String valoracion = (String) ois.readObject();

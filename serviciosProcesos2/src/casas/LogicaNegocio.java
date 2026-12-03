@@ -17,40 +17,38 @@ public class LogicaNegocio {
 
         while (true) {
             System.out.println("\nCasa " + contador);
-            System.out.print("Número de habitaciones (o 'quit' para terminar): ");
-            String entrada = sc.nextLine().trim();
-
-            if (entrada.equalsIgnoreCase("quit")) {
+            System.out.print("¿Añadir casa? (Enter para seguir / 'quit' para terminar): ");
+            if (sc.nextLine().trim().equalsIgnoreCase("quit")) {
                 break;
             }
 
-            try {
-                int numHab = Integer.parseInt(entrada);
-                if (numHab <= 0) {
-                    System.out.println("El número de habitaciones debe ser positivo.");
-                    continue;
-                }
+            System.out.println("Introduce el numero de habitaciones");
+            int numHab = pedirEntero(sc);
+            
+            System.out.println("Introduce el numero de baños");
+            int numBan = pedirEntero(sc);
 
-                int numBan;
-                do {
-                    System.out.print("Número de baños: ");
-                    numBan = Integer.parseInt(sc.nextLine().trim());
-                } while (numBan <= 0);
+            System.out.print("¿Tiene trastero? (s/x): ");
+            boolean tieneTrastero = sc.nextLine().trim().equalsIgnoreCase("s");
 
-                System.out.print("¿Tiene trastero? (s/n): ");
-                boolean tieneTrastero = sc.nextLine().equalsIgnoreCase("s");
+            System.out.print("¿Tiene garaje? (s/x): ");
+            boolean tieneGaraje = sc.nextLine().trim().equalsIgnoreCase("s");
 
-                System.out.print("¿Tiene garaje? (s/n): ");
-                boolean tieneGaraje = sc.nextLine().equalsIgnoreCase("s");
-
-                listaCasas.add(new Casa(numHab, numBan, tieneTrastero, tieneGaraje));
-                contador++;
-
-            } catch (NumberFormatException e) {
-                System.out.println("Introduce un número válido.");
-            }
+            listaCasas.add(new Casa(numHab, numBan, tieneTrastero, tieneGaraje));
+            contador++;
         }
         return listaCasas;
+    }
+
+    private static int pedirEntero(Scanner sc) {
+        while (true) {
+            try {
+                int num = Integer.parseInt(sc.nextLine().trim());
+                if (num > 0) return num;
+            } catch (NumberFormatException e) {
+            }
+            System.out.println("Introduce un número válido.");
+        }
     }
 
     // Metodo servidor para calcular el alquiler
@@ -72,13 +70,13 @@ public class LogicaNegocio {
             int alquiler = calcularAlquiler(c);
             total += alquiler;
 
-            resultado += String.format("El alquiler de la casa con %d habitaciones, %d baño, %s trastero y %s garaje vale: %d euros%n",
-                    c.getNumHab(),
-                    c.getNumBan(),
-                    c.isTieneTrastero() ? "con" : "sin",
-                    c.isTieneGaraje() ? "con" : "sin",
-                    alquiler);
+            String trastero = c.isTieneTrastero() ? "con" : "sin";
+            String garaje = c.isTieneGaraje() ? "con" : "sin";
+
+            resultado += "El alquiler de la casa con " + c.getNumHab() + " habitaciones, "
+                    + c.getNumBan() + " baños, " + trastero + " trastero y "
+                    + garaje + " garaje vale: " + alquiler + "$\n";
         }
-        return resultado + "Total de los alquileres de las casas: " + total + " euros";
+        return resultado + "Total de los alquileres de las casas: " + total + "$";
     }
 }

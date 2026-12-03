@@ -6,10 +6,10 @@ public class Casa implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    int numHab;
-    int numBan;
-    boolean tieneTrastero;
-    boolean tieneGaraje;
+    private int numHab;
+    private int numBan;
+    private boolean tieneTrastero;
+    private boolean tieneGaraje;
 
     public Casa(int numHab, int numBan, boolean tieneTrastero, boolean tieneGaraje) {
         this.numHab = numHab;
