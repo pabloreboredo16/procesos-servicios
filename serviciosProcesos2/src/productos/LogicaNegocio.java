@@ -26,10 +26,9 @@ public class LogicaNegocio {
         double importeIva = subtotal * IVA;
         double totalConIva = subtotal + importeIva;
 
-        ticket += String.format("Subtotal: %.2f€\n", subtotal);
-        ticket += String.format("IVA (21%%): %.2f€\n", importeIva);
-        ticket += String.format("TOTAL A PAGAR: %.2f€\n", totalConIva);
-        ticket += "====================================";
+        ticket += String.format("Subtotal: %.2f$\n", subtotal);
+        ticket += String.format("IVA (21%%): %.2f$\n", importeIva);
+        ticket += String.format("TOTAL A PAGAR: %.2f$\n", totalConIva);
 
         return ticket;
     }
