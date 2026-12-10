@@ -15,8 +15,8 @@ public class ClienteProductos {
 
             // Se prepara un flujo de salida para objetos con ObjectOutputStream
             ObjectOutputStream oos = new ObjectOutputStream(cliente.getOutputStream());
-            // Se prepara un flujo de entrada para objetos con ObjectInputStream
-            ObjectInputStream ois = new ObjectInputStream(cliente.getInputStream())) {
+            // Flujo de entrada de datos para leer Strings con DataInputStream 
+            DataInputStream dis = new DataInputStream(cliente.getInputStream())) {
 
             // Se genera la lista de productos aleatoria desde la clase Producto
             ArrayList<Producto> listaProductos = Producto.generarCarritoCompra();
@@ -26,11 +26,11 @@ public class ClienteProductos {
             oos.writeObject(listaProductos);
 
             // Se recibe el ticket calculado por el servidor
-            String ticket = (String) ois.readObject();
+            String ticket = dis.readUTF();
             System.out.println("\nRecibo ticket del servidor:");
             System.out.println(ticket);
 
-        } catch (IOException | ClassNotFoundException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }

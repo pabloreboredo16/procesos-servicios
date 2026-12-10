@@ -12,23 +12,31 @@ public class LogicaNegocio {
     }
 
     // Genera el ticket completo 
+    // Genera el ticket completo 
     public static String generarTicket(ArrayList<Producto> carrito) {
-        String ticket = "TICKET DE COMPRA\n";
+        String ticket = "\n======================================\n";
+        ticket += "             SUPERMERCADO\n";
+        ticket += "======================================\n";
         double subtotal = 0;
 
         for (Producto p : carrito) {
             double importeLinea = calcularSubtotalProducto(p);
             subtotal += importeLinea;
 
-            ticket += p.getNombre() + " - " + p.getUnidades() + " x " + p.getPrecio() + "$ = " + importeLinea + "$\n";
+            ticket += p.getNombre() + "\n";
+            ticket += String.format("   %d uds x %6.2f$      = %8.2f$\n",
+                p.getUnidades(), p.getPrecio(), importeLinea);
         }
 
         double importeIva = subtotal * IVA;
         double totalConIva = subtotal + importeIva;
 
-        ticket += String.format("Subtotal: %.2f$\n", subtotal);
-        ticket += String.format("IVA (21%%): %.2f$\n", importeIva);
-        ticket += String.format("TOTAL A PAGAR: %.2f$\n", totalConIva);
+        ticket += "--------------------------------------\n";
+        ticket += String.format("Subtotal:                 %8.2f$\n", subtotal);
+        ticket += String.format("IVA (21%%):                %8.2f$\n", importeIva);
+        ticket += "--------------------------------------\n";
+        ticket += String.format("TOTAL A PAGAR:            %8.2f$\n", totalConIva);
+        ticket += "======================================\n";
 
         return ticket;
     }

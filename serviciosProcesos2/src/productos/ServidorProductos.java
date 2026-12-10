@@ -17,8 +17,8 @@ public class ServidorProductos {
 
                 // Se prepara un flujo de entrada para objetos con ObjectInputStream
                 ObjectInputStream ois = new ObjectInputStream(cliente.getInputStream());
-                // Se prepara un flujo de salida para objetos con ObjectOutputStream
-                ObjectOutputStream oos = new ObjectOutputStream(cliente.getOutputStream())) {
+                // Flujo de salida de datos para enviar Strings con dataOutputStream
+                DataOutputStream dos = new DataOutputStream(cliente.getOutputStream())) {
 
                 // Se recibe la lista de productos
                 ArrayList<Producto> listaProductos = (ArrayList<Producto>) ois.readObject();
@@ -29,7 +29,7 @@ public class ServidorProductos {
                 String ticket = LogicaNegocio.generarTicket(listaProductos);
 
                 // Se envía el ticket al cliente
-                oos.writeObject(ticket);
+                dos.writeUTF(ticket);
                 System.out.println("\nTicket enviado al cliente");
             }
         } catch (IOException | ClassNotFoundException e) {
