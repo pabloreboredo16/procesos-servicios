@@ -9,7 +9,7 @@ public class Producto implements Serializable {
     double precio;
     int unidades;
     private static String[] PRODUCTOS = { "Pan", "Leche", "Huevos", "Arroz", "Pasta", "Aceite de oliva",
-            "Azúcar", "Sal", "Café", "Tomate frito", "Galletas", "Queso" };
+        "Azúcar", "Sal", "Café", "Tomate frito", "Galletas", "Queso" };
 
     public Producto(String nombre, double precio, int unidades) {
         this.nombre = nombre;
@@ -42,29 +42,14 @@ public class Producto implements Serializable {
         return (int) (min + Math.random() * (max - min));
     }
 
-    public String getNombre() {
-        return nombre;
-    }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre;}
 
-    public double getPrecio() {
-        return precio;
-    }
+    public double getPrecio() { return precio; }
+    public void setPrecio(double precio) { this.precio = precio; }
 
-    public int getUnidades() {
-        return unidades;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public void setPrecio(double precio) {
-        this.precio = precio;
-    }
-
-    public void setUnidades(int unidades) {
-        this.unidades = unidades;
-    }
+    public int getUnidades() { return unidades; }
+    public void setUnidades(int unidades) { this.unidades = unidades; }
 
     // ESTO ES UN REGALO AMIGO....
     public static ArrayList<Producto> generarCarritoCompra() {
@@ -74,7 +59,6 @@ public class Producto implements Serializable {
         for (int i = 0; i < cantidad; i++) {
             productos.add(new Producto());
         }
-
         return productos;
     }
 
