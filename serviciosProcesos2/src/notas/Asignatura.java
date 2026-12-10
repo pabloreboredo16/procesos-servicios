@@ -80,5 +80,4 @@ public class Asignatura implements Serializable {
     public String toString() {
         return curso + "º DAM - " + nombre + ": " + nota;
     }
-
 }
