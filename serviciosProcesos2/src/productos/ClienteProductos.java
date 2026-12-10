@@ -21,6 +21,7 @@ public class ClienteProductos {
             // Se genera la lista de productos aleatoria desde la clase Producto
             ArrayList<Producto> listaProductos = Producto.generarCarritoCompra();
 
+            // Se envía la lista de productos al servidor
             System.out.println("\nEnvio lista de productos:");
             Producto.mostrarInfo(listaProductos);
             oos.writeObject(listaProductos);
