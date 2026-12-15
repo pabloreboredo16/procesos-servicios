@@ -1,4 +1,4 @@
-package socketObjetosTCP2;
+package tcpObjetos2;
 
 import java.io.*;
 import java.net.*;

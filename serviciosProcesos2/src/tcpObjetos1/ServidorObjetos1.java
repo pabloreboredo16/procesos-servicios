@@ -1,9 +1,9 @@
-package socketObjetosTCP1;
+package tcpObjetos1;
 
 import java.io.*;
 import java.net.*;
 
-import socketObjetosTCP2.Persona;
+import tcpObjetos2.Persona;
 
 public class ServidorObjetos1 {
     public static void main(String[] arg) {
