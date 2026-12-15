@@ -1,40 +1,35 @@
 package tcpHilos0;
 
-import java.io.*;
-import java.net.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
+import java.net.Socket;
+import java.util.Scanner;
 
 public class Cliente {
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) {
 
-        String Host = "localhost";
-        int Puerto = 6000; // puerto remoto
-        Socket Cliente = new Socket(Host, Puerto);
+        String host = "localhost"; // Host
+        int port = 6000; // Puerto
 
-        // Crear flujo salida
-        PrintWriter fsalida = new PrintWriter(Cliente.getOutputStream(), true);
-        // Crear flujo entrada
-        BufferedReader fentrada = new BufferedReader(new InputStreamReader(Cliente.getInputStream()));
+        try (Socket cliente = new Socket(host, port);
+            PrintWriter fsalida = new PrintWriter(cliente.getOutputStream(), true);
+            BufferedReader fentrada = new BufferedReader(new InputStreamReader(cliente.getInputStream()));
+            Scanner sc = new Scanner(System.in)) {
 
-        // Flujo entrada estandar
-        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
-        String cadena, eco = "";
+            String mensaje = "";
+            while (!mensaje.trim().equals("*")) {
+                System.out.print("Escribe un mensaje para el servidor (* para salir): ");
+                mensaje = sc.nextLine();
 
-        System.out.print("Introduce cadena: ");
-        cadena = in.readLine(); 
+                fsalida.println(mensaje);
+                String eco = fentrada.readLine();
+                System.out.println("Recibiendo del SERVIDOR: " + eco);
+            }
 
-        while (cadena != null) {
-            fsalida.println(cadena); // Envío cadena al servidor
-            eco = fentrada.readLine(); // Recibo cadena del servidor
-            System.out.println("  =>ECO: " + eco);
-            System.out.print("Introduce cadena: ");
-            cadena = in.readLine(); 
+        } catch (IOException e) {
+            e.printStackTrace();
         }
-
-        // Cerrar flujos y sockets
-        fsalida.close();
-        fentrada.close();
-        System.out.println("Fin del envío... ");
-        in.close();
-        Cliente.close();
     }
 }

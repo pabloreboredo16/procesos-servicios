@@ -23,7 +23,9 @@ public class HiloServidor extends Thread {
             while (!cadena.trim().equals("*")) {
                 System.out.println("COMUNICO CON: " + socket.toString());
                 cadena = fentrada.readLine(); 
-                fsalida.println(cadena.trim().toUpperCase()); 
+                if (cadena != null) {
+                    fsalida.println(cadena.trim().toUpperCase());
+                }
             } 
 
             System.out.println("FIN CON: " + socket.toString());
