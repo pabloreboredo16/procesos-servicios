@@ -8,9 +8,8 @@ public class Servidor {
 
         // Puerto
         int port = 6000; 
-
         // Tiempo maximo de espera para aceptar conexiones
-        int timeoutMs = 30_000;
+        int timeoutMs = 10_000;
 
         try (ServerSocket servidor = new ServerSocket(port)) {
             servidor.setSoTimeout(timeoutMs);
