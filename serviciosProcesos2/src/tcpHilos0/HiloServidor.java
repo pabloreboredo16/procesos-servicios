@@ -31,7 +31,7 @@ public class HiloServidor extends Thread {
             System.out.println("FIN CON: " + socket.toString());
             fsalida.close();
             fentrada.close();
-            socket.close();
+            socket.close(); 
             
         } catch (IOException e) {
             e.printStackTrace();

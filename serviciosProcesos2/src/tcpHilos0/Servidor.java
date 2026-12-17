@@ -6,16 +6,30 @@ import java.net.*;
 public class Servidor {
     public static void main(String args[]) throws IOException {
 
-        ServerSocket servidor;
-        servidor = new ServerSocket(6000);
-        System.out.println("Servidor iniciado...");
+        // Puerto
+        int port = 6000; 
 
-        while (true) {
+        // Tiempo maximo de espera para aceptar conexiones
+        int timeoutMs = 30_000;
 
-            Socket cliente = new Socket();
-            cliente = servidor.accept(); // Esperando cliente
-            HiloServidor hilo = new HiloServidor(cliente);
-            hilo.start(); // Se crea un hilo para atender al cliente
+        try (ServerSocket servidor = new ServerSocket(port)) {
+            servidor.setSoTimeout(timeoutMs);
+            System.out.println("Servidor iniciado...");
+            System.out.println("Tiempo de espera maxima para desconxion: " + (timeoutMs / 1000)+ " s");
+
+            boolean activo = true;
+            while (activo) {
+                try {
+                    Socket cliente = servidor.accept(); 
+                    HiloServidor hilo = new HiloServidor(cliente);
+                    hilo.start(); 
+
+                } catch (SocketTimeoutException e) {
+                    System.out.println("Tiempo de espera agotado sin nuevos clientes. Cerrando servidor...");
+                    activo = false;
+                }
+            }
         }
+        System.out.println("Servidor cerrado correctamente.");
     }
 }
